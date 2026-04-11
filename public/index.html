@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لفات سليمانية | Lafat Sulaymaniyah</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash">
+        <div class="splash-content">
+            <div class="loader-ring"></div>
+            <h1 class="splash-logo">لفات <span>سليمانية</span></h1>
+            <p class="credits">Developed by <span>Fareeq Matba'ati</span></p>
+            <p class="credits-ar">تطوير <span>فريق مطبعتي</span></p>
+        </div>
+    </div>
+
+    <!-- Entry Gateway -->
+    <div id="entry-gateway" class="gateway-overlay">
+        <div class="gateway-content glass">
+            <h2>مرحباً بك في لفات سليمانية</h2>
+            <p>الرجاء اختيار طريقة الدخول</p>
+            <div class="gateway-buttons">
+                <button onclick="enterAsCustomer()" class="btn-customer"><i class="fas fa-user"></i> دخول كزبون</button>
+                <button onclick="showAdminLogin()" class="btn-admin"><i class="fas fa-user-shield"></i> دخول كمشرف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal" onclick="closeAdminLogin()">&times;</span>
+            <h3>لوحة التحكم</h3>
+            <p>أدخل رمز المرور للمتابعة</p>
+            <input type="password" id="admin-pass-input" placeholder="****" maxlength="4">
+            <button onclick="attemptAdminLogin()">دخول</button>
+        </div>
+    </div>
+
+    <div id="app">
+        <!-- Main Header -->
+        <header class="glass">
+            <div class="logo-area" onlongpress="showAdminLogin()" id="main-logo">
+                <span class="logo-text">لفات <span>سليمانية</span></span>
+            </div>
+            <div class="header-tools">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="ابحث عن وجبتك...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Categories Scroller -->
+        <nav class="categories-nav">
+            <div class="category-pill active" onclick="filterCategory('all')">الكل</div>
+            <div class="category-pill" onclick="filterCategory('همبرجر')">همبرجر</div>
+            <div class="category-pill" onclick="filterCategory('بيتزا')">بيتزا</div>
+            <div class="category-pill" onclick="filterCategory('دونر')">دونر</div>
+            <div class="category-pill" onclick="filterCategory('مشروبات')">مشروبات</div>
+            <div class="category-pill" onclick="filterCategory('واكلات عراقية')">أكلات عراقية</div>
+        </nav>
+
+        <main id="view-container">
+            <!-- Menu Grid View (Default) -->
+            <section id="menu-view">
+                <!-- Hero Banner -->
+                <div class="hero-banner glass">
+                    <div class="hero-content">
+                        <h2>طعم الحب في كل لفة</h2>
+                        <p>اطلب الآن واستمتع بأشهى الوجبات السريعة</p>
+                    </div>
+                </div>
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Items will be injected here -->
+                </div>
+            </section>
+
+            <!-- AI Assistant View -->
+            <section id="ai-view" class="hidden">
+                 <div class="chat-container glass">
+                    <div class="chat-header">
+                        <i class="fas fa-robot"></i> <span>مساعد لفات الذكي</span>
+                    </div>
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message bot">أهلاً بك! كيف يمكنني مساعدتك اليوم؟ يمكنك سؤالي عن مواعيد العمل أو الأسعار.</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="اكتب سؤالك هنا...">
+                        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                 </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings-view" class="hidden">
+                <div class="settings-card glass">
+                    <h3>الإعدادات</h3>
+                    <div class="setting-item">
+                        <span>المظهر (داكن/فاتح)</span>
+                        <label class="switch">
+                            <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span>اللغة / Language</span>
+                        <select id="lang-select" onchange="changeLanguage()">
+                            <option value="ar">العربية</option>
+                            <option value="en">English</option>
+                            <option value="ku">Kurdî</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Fixed Footer Nav -->
+        <footer class="bottom-nav">
+            <div class="nav-item active" onclick="switchView('menu', this)">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </div>
+            <div class="nav-item" onclick="switchView('ai', this)">
+                <i class="fas fa-robot"></i>
+                <span>المساعد</span>
+            </div>
+            <div class="nav-item" onclick="switchView('settings', this)">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+            </div>
+        </footer>
+
+        <!-- Cart FAB -->
+        <div class="cart-fab" id="cart-fab" onclick="toggleCart()">
+            <i class="fas fa-shopping-basket"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <div id="product-details"></div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar glass">
+        <div class="cart-header">
+            <h3>سلة الطلبات</h3>
+            <span onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="checkout-form">
+                <input type="text" id="cust-address" placeholder="عنوان التوصيل (المنطقة، الزقاق...)">
+                <input type="text" id="cust-phone" placeholder="رقم الهاتف">
+            </div>
+            <div class="cart-total">المجموع: <span id="cart-total-amount">0</span> د.ع</div>
+            <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">
+                <i class="fab fa-whatsapp"></i> إرسال عبر واتساب
+            </button>
+            <button class="btn-cancel" onclick="cancelOrder()">
+                إلغاء الطلب
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

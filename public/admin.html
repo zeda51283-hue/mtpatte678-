@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | لفات سليمانية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+    <div class="admin-layout">
+        <aside class="sidebar glass">
+            <div class="admin-brand">
+                <i class="fas fa-user-shield"></i>
+                <span>الإدارة</span>
+            </div>
+            <nav class="side-nav">
+                <div class="nav-link active" onclick="showSection('overview')"><i class="fas fa-chart-line"></i> نظرة عامة</div>
+                <div class="nav-link" onclick="showSection('orders')"><i class="fas fa-shopping-cart"></i> الطلبات</div>
+                <div class="nav-link" onclick="showSection('menu')"><i class="fas fa-utensils"></i> المنيو</div>
+                <div class="nav-link" onclick="showSection('branding')"><i class="fas fa-paint-brush"></i> الهوية التجارية</div>
+                <div class="nav-link" onclick="showSection('ai-trainer')"><i class="fas fa-robot"></i> تدريب الذكاء</div>
+                <div class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> خروج</div>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <!-- Overview Section -->
+            <section id="overview" class="admin-section">
+                <h2>الإحصائيات العامة</h2>
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">إجمالي المبيعات</span>
+                            <span class="stat-value" id="stat-sales">0 د.ع</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <i class="fas fa-box-open"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">إجمالي الطلبات</span>
+                            <span class="stat-value" id="stat-orders">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">العملاء</span>
+                            <span class="stat-value" id="stat-users">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container-wrapper glass" style="margin-top: 2rem; padding: 2rem; border-radius: var(--radius);">
+                    <h3>مبيعات آخر 7 أيام</h3>
+                    <div id="sales-chart" class="sales-chart">
+                        <!-- Bars will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="admin-section hidden">
+                <h2>إدارة الطلبات</h2>
+                <div class="orders-table-wrapper glass">
+                    <table class="admin-table" id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>#ID</th>
+                                <th>العميل</th>
+                                <th>العنوان</th>
+                                <th>المجموع</th>
+                                <th>الحالة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Menu Section -->
+            <section id="menu" class="admin-section hidden">
+                <div class="section-header">
+                    <h2>إدارة المنيو</h2>
+                    <button class="btn-add" onclick="openItemModal()"><i class="fas fa-plus"></i> إضافة وجبة</button>
+                </div>
+                <div class="menu-editor glass">
+                    <div class="categories-admin" id="categories-admin">
+                        <!-- Categories CRUD here -->
+                    </div>
+                    <div class="items-admin" id="items-admin">
+                        <!-- Items list here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Branding Section -->
+            <section id="branding" class="admin-section hidden">
+                <h2>الهوية التجارية</h2>
+                <div class="branding-grid glass">
+                    <div class="brand-item">
+                        <label>اسم المطعم</label>
+                        <input type="text" id="brand-name" placeholder="لفات سليمانية">
+                    </div>
+                    <div class="brand-item">
+                        <label>رقم الواتساب</label>
+                        <input type="text" id="brand-whatsapp" placeholder="9647700000000">
+                    </div>
+                    <div class="brand-item">
+                        <label>لون الهوية</label>
+                        <input type="color" id="brand-color" value="#FF4D4D">
+                    </div>
+                    <button class="btn-save" onclick="saveBranding()">حفظ التغييرات</button>
+                </div>
+            </section>
+
+            <!-- AI Trainer Section -->
+            <section id="ai-trainer" class="admin-section hidden">
+                <div class="section-header">
+                    <h2>تدريب المساعد الذكي</h2>
+                    <button class="btn-add" onclick="openAIModal()"><i class="fas fa-plus"></i> إضافة رد</button>
+                </div>
+                <div class="ai-list glass" id="ai-training-list">
+                    <!-- AI Q&A pairs here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals (Add/Edit) -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content glass">
+            <h3 id="modal-title">إضافة وجبة جديدة</h3>
+            <form id="item-form">
+                <input type="text" id="item-name-ar" placeholder="الاسم بالعربية" required>
+                <input type="text" id="item-name-en" placeholder="الاسم بالإنجليزية">
+                <input type="number" id="item-price" placeholder="السعر" required>
+                <select id="item-category">
+                    <option value="همبرجر">همبرجر</option>
+                    <option value="بيتزا">بيتزا</option>
+                    <option value="دونر">دونر</option>
+                    <option value="مشروبات">مشروبات</option>
+                </select>
+                <input type="file" id="item-image" accept="image/*">
+                <button type="submit">حفظ</button>
+                <button type="button" onclick="closeAdminModal()">إلغاء</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
